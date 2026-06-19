@@ -3,6 +3,7 @@ package com.example.pr26_23101_fi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -33,7 +34,7 @@ fun WalletScreen(
     onNavigateToAddPayment: () -> Unit,
     onNavigateToTracking: () -> Unit,
     onNavigateToSendPackage: () -> Unit,
-    modifier: Modifier = Modifier
+    onNavigateToHome: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(1) } // Wallet tab selected
 
@@ -97,7 +98,6 @@ fun WalletScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // Profile info
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

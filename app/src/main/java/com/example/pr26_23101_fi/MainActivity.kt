@@ -32,18 +32,34 @@ class MainActivity : ComponentActivity() {
 fun AppNavigation() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "wallet") {
+    NavHost(navController = navController, startDestination = "home") {
+
+        composable("home") {
+            HomeScreen(
+                onNavigateToChats = { navController.navigate("chats") },
+                onNavigateToWallet = { navController.navigate("wallet") }
+            )
+        }
+
+        composable("chats") {
+            ChatsScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
 
         composable("wallet") {
             WalletScreen(
                 onNavigateToAddPayment = { navController.navigate("add_payment") },
                 onNavigateToTracking = { navController.navigate("tracking") },
-                onNavigateToSendPackage = { navController.navigate("send_package") }
+                onNavigateToSendPackage = { navController.navigate("send_package") },
+                onNavigateToHome = { navController.navigate("home") }
             )
         }
 
         composable("add_payment") {
-            AddPaymentMethodScreen(onNavigateBack = { navController.popBackStack() })
+            AddPaymentMethodScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
 
         composable("tracking") {
@@ -53,14 +69,20 @@ fun AppNavigation() {
             )
         }
 
-        composable("delivery_success") {
-            DeliverySuccessScreen1(onNavigateToWallet = {
-                navController.navigate("wallet") { popUpTo("wallet") { inclusive = true } }
-            })
+        composable("send_package") {
+            SendPackageScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
 
-        composable("send_package") {
-            SendPackageScreen(onNavigateBack = { navController.popBackStack() })
+        composable("delivery_success") {
+            DeliverySuccessScreen1(
+                onNavigateToWallet = {
+                    navController.navigate("wallet") {
+                        popUpTo("wallet") { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }
